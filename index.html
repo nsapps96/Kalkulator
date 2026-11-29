@@ -637,7 +637,7 @@
         ring: 'rgba(124, 58, 237, 0.16)',
         glow: 'rgba(124, 58, 237, 0.11)',
         formula: 'Nilai kupon × 75 ÷ Harga × 100 ÷ 30%',
-        unit: '%'
+        unit: 'Banding (1)'
       }
     };
 
@@ -716,21 +716,22 @@
         const s1 = kupon * 75;
         const s2 = harga > 0 ? s1 / harga : 0;
         const s3 = s2 * 100;
-        const s4 = s3 / 0.3;
+        const s4Pct = s3 / 0.3;
+        const hasilRasio = s4Pct / 100;
 
-        resultValue.textContent = formatDecimal(s4, 2);
-        resultUnit.textContent = '%';
+        resultValue.textContent = formatDecimal(hasilRasio, 2);
+        resultUnit.textContent = 'Banding (1)';
         resultSub.textContent = (kupon > 0 && harga > 0)
-          ? `Nilai akhir: ${formatDecimal(s4, 2)}% (desimal: ${formatDecimal(s4 / 100, 4)})`
+          ? `Rasio perbandingan: ${formatDecimal(hasilRasio, 2)} : 1 (${formatDecimal(s4Pct, 2)}%)`
           : 'Masukkan Nilai Kupon dan Harga untuk melihat hasil';
 
         stepsList.innerHTML =
           renderStep(1, 'Nilai kupon × 75', `${formatThousands(kupon)} × 75 = ${formatThousands(s1)}`) +
           renderStep(2, 'Dibagi Harga', harga > 0 ? `${formatThousands(s1)} ÷ ${formatThousands(harga)} = ${formatDecimal(s2, 4)}` : '-') +
           renderStep(3, 'Dikali 100', harga > 0 ? `${formatDecimal(s2, 4)} × 100 = ${formatDecimal(s3, 2)}` : '-') +
-          renderStep(4, 'Dibagi 30%', harga > 0 ? `${formatDecimal(s3, 2)} ÷ 30% = ${formatDecimal(s4, 2)}%` : '-');
+          renderStep(4, 'Dibagi 30%', harga > 0 ? `${formatDecimal(s3, 2)} ÷ 30% = ${formatDecimal(hasilRasio, 2)}` : '-');
 
-        lastSummaryText = `Novelties (30%)\nNilai Kupon: ${formatThousands(kupon)}\nHarga: Rp ${formatThousands(harga)}\nHasil: ${formatDecimal(s4, 2)}%`;
+        lastSummaryText = `Novelties (30%)\nNilai Kupon: ${formatThousands(kupon)}\nHarga: Rp ${formatThousands(harga)}\nHasil: ${formatDecimal(hasilRasio, 2)} Banding (1)`;
       }
     }
 
