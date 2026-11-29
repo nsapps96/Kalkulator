@@ -577,7 +577,7 @@
         </div>
         <div class="result-main">
           <span class="result-value" id="resultValue">0</span>
-          <span class="result-unit" id="resultUnit">tiket</span>
+          <span class="result-unit" id="resultUnit">Tiket</span>
         </div>
         <div class="result-sub" id="resultSub">Masukkan nominal untuk melihat rincian</div>
         <div class="steps-list" id="stepsList"></div>
@@ -702,16 +702,16 @@
         const hasil = step1 / 75;
 
         resultValue.textContent = formatDecimal(hasil, 2);
-        resultUnit.textContent = 'tiket';
+        resultUnit.textContent = 'Tiket';
         resultSub.textContent = harga > 0
-          ? `Pembulatan: ${formatThousands(Math.round(hasil))} tiket`
+          ? `Pembulatan: ${formatThousands(Math.round(hasil))} Tiket`
           : 'Masukkan Harga untuk mulai menghitung';
 
         stepsList.innerHTML =
           renderStep(1, `Harga × ${formatDecimal(pct)}%`, `${formatThousands(harga)} × ${formatDecimal(pct)}% = ${formatDecimal(step1, 2)}`) +
-          renderStep(2, 'Dibagi 75', `${formatDecimal(step1, 2)} ÷ 75 = ${formatDecimal(hasil, 2)} tiket`);
+          renderStep(2, 'Dibagi 75', `${formatDecimal(step1, 2)} ÷ 75 = ${formatDecimal(hasil, 2)} Tiket`);
 
-        lastSummaryText = `${label}\nHarga: Rp ${formatThousands(harga)}\nHasil: ${formatDecimal(hasil, 2)} tiket`;
+        lastSummaryText = `${label}\nHarga: Rp ${formatThousands(harga)}\nHasil: ${formatDecimal(hasil, 2)} Tiket`;
       } else {
         const s1 = kupon * 75;
         const s2 = harga > 0 ? s1 / harga : 0;
