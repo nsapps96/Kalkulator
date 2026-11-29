@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kalkulator-po-v01';
+const CACHE_NAME = 'kalkulator-po-v001';
 const ASSETS = [
   './',
   './index.html',
